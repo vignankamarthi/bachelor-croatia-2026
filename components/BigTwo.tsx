@@ -21,9 +21,7 @@ export function BigTwo() {
             <h3 className="mt-3 font-display text-2xl font-medium tracking-tight sm:text-3xl">{e.name}</h3>
             <div className="mt-6 flex flex-wrap items-baseline gap-x-3 gap-y-1 border-y border-white/10 py-5">
               <span className="whitespace-nowrap font-display text-4xl font-medium tracking-tight text-paper sm:text-5xl">{e.price}</span>
-              {e.priceUsd && (
-                <span className="whitespace-nowrap font-display text-2xl text-mist/80">({e.priceUsd})</span>
-              )}
+              <span className="whitespace-nowrap font-display text-2xl text-mist/80">({e.priceUsd})</span>
               <span className="text-sm text-mist/75">{e.priceNote}</span>
             </div>
             <ul className="mt-6 space-y-3">

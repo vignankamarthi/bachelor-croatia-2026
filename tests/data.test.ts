@@ -63,8 +63,9 @@ describe("the big two", () => {
     expect(BIG_TWO[0].price).toBe("£449");
   });
 
-  it("converts the Spurs price at 1.309 and shows no invented dinner price", () => {
-    expect(BIG_TWO.map((e) => e.priceUsd)).toEqual(["~$590", undefined]);
+  it("shows Quilon at GBP 215 and a rough USD price for both events", () => {
+    expect(BIG_TWO[1].price).toBe("£215");
+    expect(BIG_TWO.map((e) => e.priceUsd)).toEqual(["~$590", "~$275"]);
   });
 });
 

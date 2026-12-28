@@ -83,7 +83,7 @@ export type BigEvent = {
   name: string;
   when: string;
   price: string;
-  priceUsd?: string; // omit when there is no price yet. Rough conversion at 1 GBP = 1.309 USD (Alpha Vantage, 2026-11-20 00:21 UTC)
+  priceUsd: string; // rough conversion. Spurs at 1 GBP = 1.309 USD (Alpha Vantage, 2026-11-20 00:21 UTC)
   priceNote: string;
   includes: string[];
   source: string;
@@ -109,14 +109,15 @@ export const BIG_TWO: BigEvent[] = [
     id: "dinner",
     name: "Quilon, private dining room",
     when: "Fri May 21, 7-10pm, St James's",
-    price: "Price to follow",
-    priceNote: "Vignan will add the price per person here.",
+    price: "£215",
+    priceUsd: "~$275", // 1 GBP = 1.277 USD (Alpha Vantage, 2026-12-28)
+    priceNote: "per person. The price includes food, drinks, and service.",
     includes: [
       "The main dinner of the weekend, in honor of Satwik",
       "A private dining room for the group",
       "Southwest Indian coastal food",
     ],
-    source: "Reservation confirmed by Quilon (reported by Vignan, 2026-12-28)",
+    source: "Price and reservation confirmed by Quilon (reported by Vignan, 2026-12-28)",
   },
 ];
 
@@ -164,7 +165,7 @@ export type Faq = { q: string; a: string };
 export const FAQS: Faq[] = [
   { q: "When do I need to fly?", a: "Leave the United States by the evening of Thu May 20, so that you land on the morning of Fri May 21. A flight that leaves on Friday evening misses the dinner. Return on Mon May 24. Please plan to take Friday and Monday off work." },
   { q: "What does the Spurs price include?", a: "The price includes your seat, lounge access before and after the match, light food before the match, and one drink at half-time. Other drinks cost extra." },
-  { q: "How much is the Quilon dinner?", a: "The price per person is not on this page yet. Vignan will add it." },
+  { q: "How much is the Quilon dinner?", a: "The price is £215 (~$275) per person. It includes food, drinks, and service." },
   { q: "How do I book the hotel?", a: "The hotel is not yet selected. The group will stay in one West End hotel, and Vignan will share the name. Each guest then books their own room for Fri May 21 to Mon May 24." },
   { q: "Why should I book the hotel early?", a: "The FA Cup final is at Wembley on Sat May 22, so many visitors are in London that night. Rooms can sell out. Please book as soon as Vignan shares the hotel." },
   { q: "What if I can no longer attend?", a: "Submit the form with your response, and contact Vignan. The seats and the dinner are reserved for the group." },
