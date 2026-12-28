@@ -7,7 +7,7 @@ export function Costs() {
       id="costs"
       eyebrow="02 / Fixed costs"
       title="Estimated costs for each guest"
-      lead="These are ballpark estimates per person for three nights. Each guest pays these costs, whichever events they select."
+      lead="These are ballpark estimates per person for three nights. The two main events are separate."
     >
       <div className="grid gap-px border border-slate/15 bg-slate/15 sm:grid-cols-2 lg:grid-cols-4">
         {COSTS.map((c) => (

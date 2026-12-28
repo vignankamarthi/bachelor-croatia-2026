@@ -4,7 +4,7 @@
 // The survey writes through submitRsvp() and the crew list reads through
 // getAttendance(). With Supabase configured, both go through the two security
 // definer functions in supabase/london_rsvp.sql, so the browser can NEVER read
-// back anyone's Spurs / Gymkhana opt-ins or note. Without Supabase it falls back
+// back anyone's Spurs / dinner opt-ins or note. Without Supabase it falls back
 // to this browser's localStorage (dev only, per-device).
 //
 // The PURE helpers (nameKey, validateRsvp, attendanceByName) hold the logic and
@@ -20,7 +20,7 @@ export type Rsvp = {
   name: string;
   attendance: Attendance;
   spurs: boolean; // PRIVATE
-  gymkhana: boolean; // PRIVATE
+  dinner: boolean; // PRIVATE. Stored in the `gymkhana` column (the old venue)
   note: string; // PRIVATE
 };
 
@@ -93,7 +93,7 @@ export async function submitRsvp(r: Rsvp): Promise<void> {
       p_name: r.name.trim(),
       p_attendance: r.attendance,
       p_spurs: r.spurs,
-      p_gymkhana: r.gymkhana,
+      p_gymkhana: r.dinner,
       p_note: r.note,
     });
     if (error) throw error;

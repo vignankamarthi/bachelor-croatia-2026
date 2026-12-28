@@ -31,7 +31,7 @@ export function Countdown({ deadline }: { deadline: string }) {
   if (!parts) return <div className="h-[74px]" aria-hidden />;
 
   if (parts.done) {
-    return <p className="text-lg text-red">The form is closed. Please contact Vignan directly.</p>;
+    return <p className="text-lg text-red">The weekend is here.</p>;
   }
 
   const cells: [number, string][] = [

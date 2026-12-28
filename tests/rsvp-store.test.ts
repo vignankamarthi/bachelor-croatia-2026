@@ -8,14 +8,14 @@ describe("nameKey", () => {
 });
 
 describe("validateRsvp", () => {
-  const ok = { name: "Neil Reddy", attendance: "in" as const, spurs: true, gymkhana: false, note: "" };
+  const ok = { name: "Neil Reddy", attendance: "in" as const, spurs: true, dinner: false, note: "" };
 
   it("accepts a complete RSVP", () => {
     expect(validateRsvp(ok)).toBeNull();
   });
 
   it("accepts neither event (opting out of both is allowed)", () => {
-    expect(validateRsvp({ ...ok, spurs: false, gymkhana: false })).toBeNull();
+    expect(validateRsvp({ ...ok, spurs: false, dinner: false })).toBeNull();
   });
 
   it("rejects a blank name", () => {

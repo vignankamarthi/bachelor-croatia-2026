@@ -7,27 +7,26 @@
 // -----------------------------------------------------------------------------
 // TRIP CONFIG
 // The wedding is Satwik & Melissa, JUNE 24-27, 2027, Lake Placid NY (melwik.com).
-// The weekend moved on 2026-11-19 to Spurs vs Man United, Sun May 23 2027, with
-// the Gymkhana dinner on Mon May 24 (its private room serves dinner Sun-Tue only).
+// The weekend moved on 2026-12-28 to Fri May 21 - Mon May 24 2027: the Quilon dinner
+// on Fri May 21 (confirmed) and Spurs vs Man United on Sun May 23 (booked for 14).
 // -----------------------------------------------------------------------------
 export const TRIP = {
   guestOfHonor: "Satwik",
   organizer: "Vignan, the best man",
   city: "London",
   year: 2027,
-  dates: "Sat May 22 - Tue May 25, 2027",
+  dates: "Fri May 21 - Mon May 24, 2027",
   nights: 3,
   weddingDate: "June 24-27, 2027",
-  // RESPONSE DEADLINE. The hero countdown ticks to this. Spurs says Premium Seats
-  // sell out, so Vignan needs the opt-in count fast.
-  responseDeadline: "2026-11-27T23:59:59",
-  responseDeadlineLabel: "Fri Nov 27",
+  // The hero countdown ticks to this: the Quilon dinner, 7pm London time (BST).
+  start: "2027-05-21T19:00:00+01:00",
 } as const;
 
 // -----------------------------------------------------------------------------
 // THE UNAVOIDABLE COSTS -- everyone pays these. Per person, USD.
-// Sources: hotel engines + Google Flights for May 22-25 2027 (pulled 2026-11-19),
-// FX 1 GBP = 1.309 USD (Alpha Vantage). Food and night out are Oct 29 ballparks.
+// Sources: Google Flights for May 20-24 2027 (pulled 2026-12-28). The hotel range is
+// still the Nov 19 pull for May 22-25, FX 1 GBP = 1.309 USD (Alpha Vantage). Re-pull it
+// when the hotel is picked. Food and night out are Oct 29 ballparks.
 // -----------------------------------------------------------------------------
 export type CostLine = { item: string; low: number; high: number; note: string; source: string };
 
@@ -36,15 +35,15 @@ export const COSTS: CostLine[] = [
     item: "Hotel, 3 nights",
     low: 250,
     high: 475,
-    note: "The group stays in one West End hotel, with two guests in each room. Each guest books their own room and can add nights.",
-    source: "Hotel booking sites, refundable rate for two guests, Sat May 22 to Tue May 25 (pulled 2026-11-19)",
+    note: "Check in on Fri May 21 and check out on Mon May 24. The hotel is not yet selected. The estimate is for two guests in each room.",
+    source: "Hotel booking sites, refundable rate for two guests, sampled for May 22-25 (pulled 2026-11-19)",
   },
   {
     item: "Round-trip flight",
-    low: 905,
+    low: 910,
     high: 1030,
-    note: "Round trip from New York or Boston to London. The flight leaves on the evening of Fri May 21, lands on Sat May 22, and returns on Tue May 25.",
-    source: "Google Flights, cheapest economy nonstop EWR $905, JFK $1,010, BOS $1,031, May 21-25 (pulled 2026-11-19)",
+    note: "Round trip from New York or Boston to London. Leave on the evening of Thu May 20, land on the morning of Fri May 21, and return on Mon May 24.",
+    source: "Google Flights, cheapest economy nonstop EWR $910, BOS $980, JFK $1,028, May 20-24 (pulled 2026-12-28)",
   },
   {
     item: "Food + casual drinks",
@@ -74,17 +73,17 @@ export const COST_TOTAL = {
 };
 
 export const COST_FOOTNOTE =
-  "All figures are ballpark estimates per person, from Nov 19 2026. They exclude the Spurs match and the Gymkhana dinner. Prices change, so check the current rates when you book.";
+  "All figures are ballpark estimates per person. They exclude the Spurs match and the Quilon dinner. Prices change, so check the current rates when you book.";
 
 // -----------------------------------------------------------------------------
-// THE BIG TWO -- optional. Pick both, one, or neither (in the private form).
+// THE BIG TWO -- both reserved. Guests confirm each one in the private form.
 // -----------------------------------------------------------------------------
 export type BigEvent = {
-  id: "spurs" | "gymkhana";
+  id: "spurs" | "dinner";
   name: string;
   when: string;
   price: string;
-  priceUsd: string; // rough conversion at 1 GBP = 1.309 USD (Alpha Vantage, 2026-11-20 00:21 UTC)
+  priceUsd?: string; // omit when there is no price yet. Rough conversion at 1 GBP = 1.309 USD (Alpha Vantage, 2026-11-20 00:21 UTC)
   priceNote: string;
   includes: string[];
   source: string;
@@ -97,7 +96,7 @@ export const BIG_TWO: BigEvent[] = [
     when: "Sun May 23, Tottenham Hotspur Stadium",
     price: "£449",
     priceUsd: "~$590",
-    priceNote: "per person. The club does not give discounts. The club has not yet confirmed the date of the match.",
+    priceNote: "per person. The seats are booked. The broadcasters can still move the date or the time of the match.",
     includes: [
       "Padded seats together in Block 002, next to the touchline",
       "Access to the Premium lounges and bars for up to 3 hours before kickoff and up to 2 hours after the match",
@@ -107,37 +106,36 @@ export const BIG_TWO: BigEvent[] = [
     source: "THFC Premium Seats price list, category A+ (Premium Sales email, 2026-10-29). The fixture date is from third-party listings",
   },
   {
-    id: "gymkhana",
-    name: "Gymkhana, Private Dining at 42",
-    when: "Mon May 24, 7-10pm, Mayfair",
-    price: "~£330",
-    priceUsd: "~$430",
-    priceNote: "per person, estimated for 14 guests. The final price is confirmed at booking.",
+    id: "dinner",
+    name: "Quilon, private dining room",
+    when: "Fri May 21, 7-10pm, St James's",
+    price: "Price to follow",
+    priceNote: "Vignan will add the price per person here.",
     includes: [
-      "A private dining room in Mayfair for up to 16 guests",
       "The main dinner of the weekend, in honor of Satwik",
-      "The Feast menu with drinks. The menu and the drinks are confirmed at booking",
+      "A private dining room for the group",
+      "Southwest Indian coastal food",
     ],
-    source: "Gymkhana private dining page: minimum spend from £4,000 plus 15% service, divided by 14 guests. Not yet quoted by Gymkhana",
+    source: "Reservation confirmed by Quilon (reported by Vignan, 2026-12-28)",
   },
 ];
 
 // -----------------------------------------------------------------------------
 // THE WEEKEND -- day-by-day sketch. Only fixed items are named; the rest is TBD.
 // -----------------------------------------------------------------------------
-export type Day = { day: string; date: string; title: string; blurb: string; optional?: boolean };
+export type Day = { day: string; date: string; title: string; blurb: string };
 
 export const DAYS: Day[] = [
-  { day: "Sat", date: "May 22", title: "Arrival and night out", blurb: "Guests arrive and check in at the hotel. The group goes out in the evening. The venues are not yet confirmed." },
-  { day: "Sun", date: "May 23", title: "Spurs vs Manchester United", blurb: "Premium lounge access before and after the match. The broadcasters set the kickoff time later.", optional: true },
-  { day: "Mon", date: "May 24", title: "Gymkhana dinner", blurb: "The daytime activity is not yet confirmed. The group dinner is from 7pm to 10pm in Mayfair.", optional: true },
-  { day: "Tue", date: "May 25", title: "Departure", blurb: "Guests check out and fly home. Guests can extend their stay." },
+  { day: "Fri", date: "May 21", title: "Arrival and Quilon dinner", blurb: "Guests land in the morning and check in at the hotel. The group dinner is from 7pm to 10pm at Quilon in St James's." },
+  { day: "Sat", date: "May 22", title: "Night out", blurb: "The group goes out in the evening. The daytime activity and the venues are not yet confirmed." },
+  { day: "Sun", date: "May 23", title: "Spurs vs Manchester United", blurb: "Premium lounge access before and after the match. The broadcasters set the kickoff time later." },
+  { day: "Mon", date: "May 24", title: "Departure", blurb: "Guests check out and fly home. Guests can extend their stay." },
 ];
 
 // -----------------------------------------------------------------------------
 // THE CREW -- Satwik's side of the wedding party, per melwik.com.
 // Their weekend attendance (in / maybe / out) shows publicly once they answer.
-// Their Spurs / Gymkhana opt-ins NEVER show on the site.
+// Their Spurs / dinner opt-ins NEVER show on the site.
 // -----------------------------------------------------------------------------
 export type Guest = { name: string; role: string; locked?: boolean };
 
@@ -164,12 +162,10 @@ export const CREW: Guest[] = [
 export type Faq = { q: string; a: string };
 
 export const FAQS: Faq[] = [
-  { q: "Why did the dates change?", a: "The Gymkhana private room serves dinner only on Sunday, Monday, and Tuesday. The only other Spurs home match in May is on Sun May 23, so the dinner moves to Monday. Please plan to take Monday and Tuesday off work." },
-  { q: "Why is there a deadline?", a: "The club expects Premium Seats to sell out. The club holds the seats only after we confirm the number of guests. Please complete the form by Fri Nov 27." },
-  { q: "Can we buy general admission tickets instead?", a: "General admission needs a paid club membership for each guest. The club also says that a group is unlikely to get seats together. Premium Seats is the entry-level package that keeps the group together." },
+  { q: "When do I need to fly?", a: "Leave the United States by the evening of Thu May 20, so that you land on the morning of Fri May 21. A flight that leaves on Friday evening misses the dinner. Return on Mon May 24. Please plan to take Friday and Monday off work." },
   { q: "What does the Spurs price include?", a: "The price includes your seat, lounge access before and after the match, light food before the match, and one drink at half-time. Other drinks cost extra." },
-  { q: "How do I book the hotel?", a: "The group selects one West End hotel. Each guest books their own room. You can share a room, add nights, or select a larger room." },
-  { q: "Is the Gymkhana price final?", a: "No. The estimate divides the minimum spend for the room among 14 guests. If fewer guests attend, the price per person goes up. Vignan gets the final price when the number of guests is known." },
-  { q: "Why should I book the hotel early?", a: "The FA Cup final is at Wembley on Sat May 22, so many visitors are in London that night. Rooms can sell out." },
-  { q: "What if I cannot attend on May 23?", a: "Select Maybe or No in the form. A response helps the planning more than no response." },
+  { q: "How much is the Quilon dinner?", a: "The price per person is not on this page yet. Vignan will add it." },
+  { q: "How do I book the hotel?", a: "The hotel is not yet selected. The group will stay in one West End hotel, and Vignan will share the name. Each guest then books their own room for Fri May 21 to Mon May 24." },
+  { q: "Why should I book the hotel early?", a: "The FA Cup final is at Wembley on Sat May 22, so many visitors are in London that night. Rooms can sell out. Please book as soon as Vignan shares the hotel." },
+  { q: "What if I can no longer attend?", a: "Submit the form with your response, and contact Vignan. The seats and the dinner are reserved for the group." },
 ];

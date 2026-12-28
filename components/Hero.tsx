@@ -21,8 +21,8 @@ export function Hero() {
         </h1>
 
         <p className="mt-6 max-w-xl text-lg text-mist/90 sm:text-xl">
-          This page gives the estimated costs and the two main events. Each guest selects the
-          events that they will attend. Please complete the form by {TRIP.responseDeadlineLabel}.
+          The weekend starts with dinner at Quilon on Fri May 21 and ends on Mon May 24. Please plan
+          to land in London on Friday morning.
         </p>
 
         <div className="mt-10 flex flex-wrap gap-3">
@@ -42,9 +42,9 @@ export function Hero() {
 
         <div className="mt-14">
           <p className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-mist/60">
-            The form closes on {TRIP.responseDeadlineLabel}
+            Time until the Friday dinner
           </p>
-          <Countdown deadline={TRIP.responseDeadline} />
+          <Countdown deadline={TRIP.start} />
         </div>
       </div>
 

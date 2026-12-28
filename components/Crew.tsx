@@ -24,7 +24,7 @@ const STATUS_LABEL: Record<Status, string> = {
 };
 
 export function Crew() {
-  // Public slice only: name + attendance. Spurs/Gymkhana picks are never fetched.
+  // Public slice only: name + attendance. Spurs/dinner picks are never fetched.
   const [byName, setByName] = useState<Map<string, Attendance>>(new Map());
 
   useEffect(() => {

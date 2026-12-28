@@ -4,8 +4,8 @@
 
 const PINS = [
   { x: 1120, y: 150, label: "N17 / SPURS", sub: "SUN MAY 23" },
-  { x: 960, y: 430, label: "W1 / GYMKHANA", sub: "MON MAY 24" },
-  { x: 1140, y: 500, label: "WC2 / HOTEL", sub: "SAT-TUE" },
+  { x: 930, y: 480, label: "SW1 / QUILON", sub: "FRI MAY 21" },
+  { x: 1140, y: 500, label: "WC2 / HOTEL", sub: "FRI-MON" },
 ];
 
 export function LondonMap() {
@@ -62,7 +62,7 @@ export function LondonMap() {
 
       {/* route between pins */}
       <path
-        d="M 1140 500 C 1100 380, 1140 260, 1120 150 M 1140 500 C 1060 500, 1010 460, 960 430"
+        d="M 1140 500 C 1100 380, 1140 260, 1120 150 M 1140 500 C 1080 560, 940 560, 930 480"
         fill="none"
         stroke="#c39a45"
         strokeOpacity="0.7"

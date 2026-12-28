@@ -20,7 +20,7 @@ function chip(active: boolean) {
 export function RsvpForm() {
   const [name, setName] = useState("");
   const [attendance, setAttendance] = useState<Attendance | null>(null);
-  const [picks, setPicks] = useState({ spurs: false, gymkhana: false });
+  const [picks, setPicks] = useState({ spurs: false, dinner: false });
   const [note, setNote] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -34,7 +34,7 @@ export function RsvpForm() {
       name,
       attendance: attendance ?? undefined,
       spurs: out ? false : picks.spurs,
-      gymkhana: out ? false : picks.gymkhana,
+      dinner: out ? false : picks.dinner,
       note,
     };
     const problem = validateRsvp(rsvp);
@@ -71,7 +71,7 @@ export function RsvpForm() {
       id="rsvp"
       eyebrow="04 / The form"
       title="Response form"
-      lead={`Please complete the form by ${TRIP.responseDeadlineLabel}. Only Vignan sees your event selections and your notes. The guest list shows only your attendance for the weekend.`}
+      lead="Please confirm that you can attend. Only Vignan sees your event selections and your notes. The guest list shows only your attendance for the weekend."
     >
       <form onSubmit={onSubmit} className="max-w-3xl space-y-10">
         <fieldset>
@@ -100,7 +100,7 @@ export function RsvpForm() {
 
         <fieldset disabled={out} className={out ? "opacity-40" : ""}>
           <legend className="mb-3 font-mono text-xs uppercase tracking-[0.2em] text-muted">
-            3. Select the events that interest you (private)
+            3. Select the events that you will attend (private)
           </legend>
           <div className="grid gap-3 sm:grid-cols-2">
             {BIG_TWO.map((ev) => {
@@ -121,14 +121,14 @@ export function RsvpForm() {
                   <span>
                     <span className="block font-medium">{ev.name}</span>
                     <span className={`mt-1 block font-mono text-xs ${on ? "text-mist/75" : "text-muted"}`}>
-                      {ev.price} ({ev.priceUsd}) pp / {ev.when}
+                      {ev.priceUsd ? `${ev.price} (${ev.priceUsd}) pp` : ev.price} / {ev.when}
                     </span>
                   </span>
                 </label>
               );
             })}
           </div>
-          <p className="mt-3 text-sm text-muted">Leave both boxes clear if neither event interests you.</p>
+          <p className="mt-3 text-sm text-muted">Leave a box clear if you will not attend that event.</p>
         </fieldset>
 
         <fieldset>

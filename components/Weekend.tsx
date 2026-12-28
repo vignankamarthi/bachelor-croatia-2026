@@ -10,7 +10,7 @@ export function Weekend() {
         tone="light"
         eyebrow="01 / Schedule"
         title="Weekend schedule"
-        lead="The schedule shows only the confirmed events. The venues for the Saturday night out and the Monday daytime activity are not yet confirmed."
+        lead="The Friday dinner and the Sunday match are confirmed. The Saturday activity and the venues for the night out are not yet confirmed."
       >
         <div className="relative">
           {/* horizontal wire (desktop) */}
@@ -32,11 +32,6 @@ export function Weekend() {
                     </p>
                     <p className="mt-3 font-display text-xl font-medium text-paper">{d.title}</p>
                     <p className="mt-2 text-sm leading-relaxed text-mist/75">{d.blurb}</p>
-                    {d.optional && (
-                      <p className="mt-4 inline-block border border-brass/50 px-2 py-0.5 font-mono text-[10px] uppercase tracking-[0.2em] text-brass">
-                        Optional
-                      </p>
-                    )}
                   </div>
                 </div>
               </li>

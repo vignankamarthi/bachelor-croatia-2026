@@ -2,10 +2,8 @@ import { describe, it, expect } from "bun:test";
 import { TRIP, COSTS, COST_TOTAL, formatUsd, BIG_TWO, DAYS, CREW, FAQS } from "@/lib/data";
 
 describe("trip config", () => {
-  it("has a parseable response deadline before the trip", () => {
-    const d = new Date(TRIP.responseDeadline).getTime();
-    expect(Number.isNaN(d)).toBe(false);
-    expect(d).toBeLessThan(new Date("2027-05-22").getTime());
+  it("counts down to the Friday dinner, 7pm in London", () => {
+    expect(new Date(TRIP.start).toISOString()).toBe("2027-05-21T18:00:00.000Z");
   });
 
   it("keeps a professional register (no emojis, slang, or hashtags)", () => {
@@ -33,16 +31,16 @@ describe("costs", () => {
     }
   });
 
-  it("shows the May 22-25 pulls (hotel ~$250-475, flight ~$905-1,030) and the ballparks (food ~$250)", () => {
+  it("shows the flight pull for May 20-24 (~$910-1,030), the hotel range (~$250-475), and the ballparks (food ~$250)", () => {
     expect(formatUsd(COSTS[0].low, COSTS[0].high)).toBe("~$250-475");
-    expect(formatUsd(COSTS[1].low, COSTS[1].high)).toBe("~$905-1,030");
+    expect(formatUsd(COSTS[1].low, COSTS[1].high)).toBe("~$910-1,030");
     expect(formatUsd(COSTS[2].low, COSTS[2].high)).toBe("~$250");
     expect(formatUsd(COSTS[3].low, COSTS[3].high)).toBe("~$250");
   });
 
   it("totals the four lines", () => {
-    expect(COST_TOTAL).toEqual({ low: 1655, high: 2005 });
-    expect(formatUsd(COST_TOTAL.low, COST_TOTAL.high)).toBe("~$1,655-2,005");
+    expect(COST_TOTAL).toEqual({ low: 1660, high: 2005 });
+    expect(formatUsd(COST_TOTAL.low, COST_TOTAL.high)).toBe("~$1,660-2,005");
   });
 });
 
@@ -54,10 +52,9 @@ describe("costs placeholders", () => {
 });
 
 describe("the big two", () => {
-  it("is exactly Spurs and Gymkhana, each priced and sourced", () => {
-    expect(BIG_TWO.map((e) => e.id)).toEqual(["spurs", "gymkhana"]);
+  it("is exactly Spurs and the dinner, each sourced", () => {
+    expect(BIG_TWO.map((e) => e.id)).toEqual(["spurs", "dinner"]);
     for (const e of BIG_TWO) {
-      expect(e.price).toContain("£");
       expect(e.source.trim().length).toBeGreaterThan(0);
     }
   });
@@ -66,14 +63,14 @@ describe("the big two", () => {
     expect(BIG_TWO[0].price).toBe("£449");
   });
 
-  it("carries a rough USD conversion at 1.309 (GBP 449 -> ~$590, GBP 330 -> ~$430)", () => {
-    expect(BIG_TWO.map((e) => e.priceUsd)).toEqual(["~$590", "~$430"]);
+  it("converts the Spurs price at 1.309 and shows no invented dinner price", () => {
+    expect(BIG_TWO.map((e) => e.priceUsd)).toEqual(["~$590", undefined]);
   });
 });
 
 describe("weekend + crew", () => {
-  it("runs Sat to Tue", () => {
-    expect(DAYS.map((d) => d.day)).toEqual(["Sat", "Sun", "Mon", "Tue"]);
+  it("runs Fri to Mon", () => {
+    expect(DAYS.map((d) => d.day)).toEqual(["Fri", "Sat", "Sun", "Mon"]);
   });
 
   it("has at most 14 crew, unique names, groom and best man locked", () => {
